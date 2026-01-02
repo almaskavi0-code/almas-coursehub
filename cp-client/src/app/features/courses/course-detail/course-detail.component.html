@@ -1,0 +1,80 @@
+<section class="cd-shell" *ngIf="!loading && course">
+  <div class="cd-grid">
+    <!-- Left: Hero -->
+    <div class="hero">
+      <span class="badge">CourseHub · Featured course</span>
+      <h1>{{ course.title }}</h1>
+      <p class="subtitle">
+        {{ course.description }}
+      </p>
+
+      <div class="meta">
+        <span class="pill">
+          {{ course.level || 'All levels' }}
+        </span>
+        <span class="pill">
+          {{ course.lessonsCount || 0 }} lessons
+        </span>
+        <span class="pill price">₹{{ course.price }}</span>
+      </div>
+
+      <div class="cta-row">
+        <button
+          class="primary-btn"
+          (click)="enroll()"
+          [disabled]="enrolling"
+        >
+          <span *ngIf="!enrolling">Enroll now</span>
+          <span *ngIf="enrolling">Enrolling…</span>
+        </button>
+
+        <button class="ghost-btn" routerLink="/courses">
+          Back to catalog
+        </button>
+      </div>
+
+      <p class="helper">
+        Lifetime access · Learn at your own pace · Completion certificate
+      </p>
+
+      <p class="msg success" *ngIf="message">{{ message }}</p>
+      <p class="msg error" *ngIf="error">{{ error }}</p>
+    </div>
+
+    <!-- Right: Preview card -->
+    <aside class="info-card">
+      <div class="preview">
+        <img
+          *ngIf="course.thumbnail"
+          [src]="course.thumbnail"
+          [alt]="course.title"
+        />
+        <div class="preview-overlay" *ngIf="!course.thumbnail">
+          <span class="play-icon">▶</span>
+          <span class="label">Preview lesson</span>
+        </div>
+      </div>
+
+      <div class="info-body">
+        <h2>What you’ll learn</h2>
+        <ul>
+          <li>Build real projects with hands‑on exercises</li>
+          <li>Understand core concepts step by step</li>
+          <li>Get practical tips and workflows used by pros</li>
+        </ul>
+
+        <h3>This course includes</h3>
+        <ul class="includes">
+          <li>🎧 HD video lessons</li>
+          <li>📁 Downloadable resources</li>
+          <li>💬 Q&A support</li>
+          <li>🏆 Certificate of completion</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Loading / error state -->
+<div class="state" *ngIf="loading">Loading course…</div>
+<div class="state" *ngIf="!loading && error && !course">{{ error }}</div>

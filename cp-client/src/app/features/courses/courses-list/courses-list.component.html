@@ -1,0 +1,74 @@
+<section class="courses-shell">
+ <header class="courses-header">
+  <div class="left">
+    <h1>All courses</h1>
+    <p>Find your next deep‑dive in the CourseHub library.</p>
+  </div>
+
+  <form class="right" (submit)="$event.preventDefault()">
+    <div class="search-wrap">
+      <span class="icon">🔍</span>
+      <input type="search" placeholder="Search courses..." />
+    </div>
+
+    <select class="level-select">
+      <option>All levels</option>
+      <option>Beginner</option>
+      <option>Intermediate</option>
+      <option>Advanced</option>
+    </select>
+  </form>
+</header>
+
+
+  <p class="state" *ngIf="loading">Loading courses…</p>
+  <p class="state error" *ngIf="!loading && error">{{ error }}</p>
+
+  <!-- Empty -->
+  <div class="empty" *ngIf="!loading && !error && courses.length === 0">
+    <span class="icon">📚</span>
+    <h2>No courses available yet</h2>
+    <p>Check back soon for fresh drops from creators.</p>
+  </div>
+
+  <!-- Grid -->
+  <div class="grid" *ngIf="!loading && !error && courses.length">
+    <article
+      class="course-card"
+      *ngFor="let course of courses"
+      (click)="openCourse(course)"
+    >
+      <div class="thumb" [ngClass]="{ placeholder: !course.thumbnail }">
+        <img
+          *ngIf="course.thumbnail"
+          [src]="course.thumbnail"
+          [alt]="course.title"
+        />
+        <span *ngIf="!course.thumbnail">{{ course.title[0] }}</span>
+      </div>
+
+      <div class="body">
+        <div class="top-row">
+          <h2>{{ course.title }}</h2>
+          <span class="level-pill">
+            {{ course.level || 'All levels' }}
+          </span>
+        </div>
+
+        <p class="desc">
+          {{ course.description }}
+        </p>
+
+        <div class="meta">
+          <span>{{ course.lessonsCount || 0 }} lessons</span>
+          <span class="price">₹{{ course.price }}</span>
+        </div>
+
+        <div class="tags">
+          <span class="tag">Project‑based</span>
+          <span class="tag">Hands‑on</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

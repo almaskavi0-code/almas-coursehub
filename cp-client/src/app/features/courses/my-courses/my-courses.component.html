@@ -1,0 +1,96 @@
+<section class="mc-shell" *ngIf="loaded">
+  <header class="mc-header">
+    <div>
+      <h1>My courses</h1>
+      <p>Pick up where you left off and keep your streak alive.</p>
+    </div>
+
+    <div class="mc-stats" *ngIf="courses.length">
+      <div class="stat">
+        <span class="label">Enrolled</span>
+        <span class="value">{{ courses.length }}</span>
+      </div>
+      <div class="stat">
+        <span class="label">Hours learned</span>
+        <span class="value">{{ totalHours }}</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mc-tabs" *ngIf="courses.length">
+    <button
+      class="tab"
+      [class.active]="activeTab === 'in-progress'"
+      (click)="activeTab = 'in-progress'"
+    >
+      In progress
+    </button>
+    <button
+      class="tab"
+      [class.active]="activeTab === 'completed'"
+      (click)="activeTab = 'completed'"
+    >
+      Completed
+    </button>
+    <button
+      class="tab"
+      [class.active]="activeTab === 'wishlist'"
+      (click)="activeTab = 'wishlist'"
+    >
+      Wishlist
+    </button>
+  </nav>
+
+  <!-- Empty state -->
+  <div class="mc-empty" *ngIf="!courses.length">
+    <div class="icon">📚</div>
+    <h2>No courses yet</h2>
+    <p>Start your first journey from the Courses catalog.</p>
+    <button class="primary" routerLink="/courses">Browse courses</button>
+  </div>
+
+  <!-- Course grid -->
+  <div class="mc-grid" *ngIf="courses.length">
+    <article
+      class="mc-card"
+      *ngFor="let c of courses"
+      (click)="openCourse(c)"
+    >
+      <div class="thumb" [ngClass]="{ placeholder: !c.thumbnail }">
+        <img *ngIf="c.thumbnail" [src]="c.thumbnail" [alt]="c.title" />
+        <span *ngIf="!c.thumbnail">{{ c.title[0] }}</span>
+      </div>
+
+      <div class="body">
+        <div class="top-row">
+          <h2>{{ c.title }}</h2>
+          <span class="level">{{ c.level || 'All levels' }}</span>
+        </div>
+
+        <p class="desc">{{ c.description }}</p>
+
+        <div class="meta">
+          <span>Last activity · {{ c.lastActivity | date: 'dd MMM' }}</span>
+          <span>{{ c.progress }}% complete</span>
+        </div>
+
+        <div class="progress-track">
+          <div
+            class="progress-fill"
+            [style.width.%]="c.progress"
+          ></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary small">Continue</button>
+          <button
+            class="ghost small"
+            (click)="$event.stopPropagation(); openDetails(c)"
+          >
+            View details
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
